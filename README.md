@@ -93,7 +93,9 @@ RUSTFLAGS="-C target-cpu=native" cargo run --release --example difftest
 RUSTFLAGS="-C target-cpu=native" cargo run --release --example bench
 ```
 
-### Audit Summary
+### Self-Verification Summary
+
+> Note: this is automated self-verification (KAT, differential fuzzing, and `objdump` inspection), not a third-party cryptographic audit.
 
 - **Official KATs:** Passes Thomas Pornin's `fn-dsa 0.4.0` FN-DSA-512 KAT (`KAT_512_VK`, `KAT_512_MU`, `KAT_512_SIG`) + 64 deterministic keygen/sign/verify vectors across message lengths and domain contexts.
 - **Differential Fuzzing:** **1,000,000 / 1,000,000** cases vs `fn-dsa 0.4.0` (250,387 valid + 749,613 mutated: bit flips in pubkeys/nonces/messages/contexts/Golomb-Rice bodies, non-zero padding, `-0` encodings, `>= 12289` pubkey coeffs, truncated/overlong inputs, mixed 8-lane batches) with **0 divergences**.
