@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 160" width="760" height="160">
+  <rect width="760" height="160" fill="#09090b"/>
+  <rect x="8" y="8" width="744" height="144" fill="none" stroke="#27272a" stroke-width="1.5"/>
+  <!-- 8-way ZMM lane mark + 32-lane 16-bit NTT lattice grid -->
+  <g transform="translate(36, 36)">
+    <rect x="0"  y="0"  width="8" height="88" fill="#fafafa"/>
+    <rect x="14" y="0"  width="8" height="88" fill="#e4e4e7"/>
+    <rect x="28" y="0"  width="8" height="88" fill="#d4d4d8"/>
+    <rect x="42" y="0"  width="8" height="88" fill="#a1a1aa"/>
+    <rect x="56" y="0"  width="8" height="88" fill="#fafafa"/>
+    <rect x="70" y="0"  width="8" height="88" fill="#e4e4e7"/>
+    <rect x="84" y="0"  width="8" height="88" fill="#d4d4d8"/>
+    <rect x="98" y="0"  width="8" height="88" fill="#a1a1aa"/>
+    <!-- 16-bit NTRU lattice cross-cuts (diagonal chevron + horizontal bands) -->
+    <rect x="0" y="18" width="106" height="4" fill="#09090b"/>
+    <rect x="0" y="42" width="106" height="4" fill="#09090b"/>
+    <rect x="0" y="66" width="106" height="4" fill="#09090b"/>
+    <polygon points="0,0 106,0 53,24" fill="#09090b" opacity="0.28"/>
+  </g>
+  <text x="172" y="82" fill="#fafafa" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="38" font-weight="700" letter-spacing="-0.5">falcon512-avx512</text>
+  <text x="174" y="112" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" letter-spacing="0.8">8-WAY AVX-512 FALCON-512 / FN-DSA-512 BATCH VERIFIER</text>
+</svg>
