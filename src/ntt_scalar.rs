@@ -133,7 +133,7 @@ pub fn check_s1_and_norm_scalar(c: &[u16; N], s2h: &[i16; N], s2: &[i16; N]) -> 
         let ci = c[i] as i16;
         // s2h[i] is in ~[-7300, 7300], ci in [0, 12288], so ci - s2h[i] is in [-7300, 19588] < 32767.
         let s1 = center_exact(ci.wrapping_sub(s2h[i]));
-        if s1 > B_INF || s1 < -B_INF {
+        if !(-B_INF..=B_INF).contains(&s1) {
             return false;
         }
         let s1_32 = s1 as i32;

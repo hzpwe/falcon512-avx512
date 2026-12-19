@@ -1,3 +1,4 @@
+#![allow(clippy::needless_range_loop)] // index loops kept deliberately in SIMD/NTT hot paths for codegen
 //! 32-lane AVX-512 (avx512f + avx512bw) 16-bit signed Montgomery NTT, INTT,
 //! pointwise multiplication, and vectorized L-infinity / L2 norm check for Falcon-512.
 //!
@@ -329,6 +330,11 @@ unsafe fn intt_scale_regs(v: &mut [__m512i; 16], vq: __m512i, vv: __m512i, v512:
 /// Complete AVX-512 polynomial verification step:
 /// Computes s1 = center(c - INTT(NTT(s2) * h) mod q), checks |s1[i]| <= 840,
 /// and checks ||s1||^2 + ||s2||^2 <= SQBETA (34034726) entirely in zmm registers.
+///
+/// # Safety
+///
+/// The caller must ensure the CPU supports AVX-512F (and AVX-512BW where used) and that
+/// all slice/pointer arguments are valid for the lengths this function reads and writes.
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "avx512f,avx512bw")]
 pub unsafe fn verify_poly_avx512(s2: &[i16; N], h: &[i16; N], c: &[u16; N]) -> bool {
@@ -375,6 +381,11 @@ pub unsafe fn verify_poly_avx512(s2: &[i16; N], h: &[i16; N], c: &[u16; N]) -> b
 }
 
 /// Public helper for direct unit tests comparing AVX-512 NTT vs scalar NTT.
+///
+/// # Safety
+///
+/// The caller must ensure the CPU supports AVX-512F (and AVX-512BW where used) and that
+/// all slice/pointer arguments are valid for the lengths this function reads and writes.
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "avx512f,avx512bw")]
 pub unsafe fn ntt_avx512(a: &mut [i16; N]) {
@@ -392,6 +403,11 @@ pub unsafe fn ntt_avx512(a: &mut [i16; N]) {
 }
 
 /// Public helper for direct unit tests comparing AVX-512 INTT+scale vs scalar INTT+scale.
+///
+/// # Safety
+///
+/// The caller must ensure the CPU supports AVX-512F (and AVX-512BW where used) and that
+/// all slice/pointer arguments are valid for the lengths this function reads and writes.
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "avx512f,avx512bw")]
 pub unsafe fn intt_scale_avx512(a: &mut [i16; N]) {

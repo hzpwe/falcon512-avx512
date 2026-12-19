@@ -1,3 +1,4 @@
+#![allow(clippy::needless_range_loop)]
 //! Bit-exact equivalence tests between scalar, single AVX-512, 8-way AVX-512 batch,
 //! Rayon batch, and fn-dsa 0.4.0 across valid, invalid, mixed-lane, and edge-case inputs.
 //!
@@ -93,7 +94,7 @@ fn mixed_valid_invalid_batches_and_tail_sizes() {
         base_signers[k].sign(&mut rng, &DomainContext(&ctx), &HASH_ID_RAW, &msg, &mut sig);
 
         match i % 9 {
-            0 | 1 | 2 => {} // valid
+            0..=2 => {} // valid
             3 => sig[0] ^= 0x01, // bad sig header
             4 => sig[rng.gen_range(1..41)] ^= 1 << rng.gen_range(0..8), // nonce flip
             5 => sig[rng.gen_range(41..sig_len)] ^= 1 << rng.gen_range(0..8), // s2 flip

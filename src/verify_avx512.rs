@@ -13,6 +13,11 @@ use crate::params::{MU_BYTES, N, NONCE_BYTES};
 #[cfg(target_arch = "x86_64")]
 use crate::{PreparedPublicKey, PreparedVerifyItem, VerifyItem};
 
+///
+/// # Safety
+///
+/// The caller must ensure the CPU supports AVX-512F (and AVX-512BW where used) and that
+/// all slice/pointer arguments are valid for the lengths this function reads and writes.
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "avx512f,avx512bw")]
 pub unsafe fn verify_single_avx512_with_ctx(
@@ -40,6 +45,11 @@ pub unsafe fn verify_single_avx512_with_ctx(
     verify_poly_avx512(&s2, &h, &c)
 }
 
+///
+/// # Safety
+///
+/// The caller must ensure the CPU supports AVX-512F (and AVX-512BW where used) and that
+/// all slice/pointer arguments are valid for the lengths this function reads and writes.
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "avx512f,avx512bw")]
 pub unsafe fn verify_prepared_single_avx512_with_ctx(
@@ -62,6 +72,11 @@ pub unsafe fn verify_prepared_single_avx512_with_ctx(
     verify_poly_avx512(&s2, &pk.h, &c)
 }
 
+///
+/// # Safety
+///
+/// The caller must ensure the CPU supports AVX-512F (and AVX-512BW where used) and that
+/// all slice/pointer arguments are valid for the lengths this function reads and writes.
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "avx512f,avx512bw")]
 pub unsafe fn verify_extmu_avx512(pk: &[u8], mu: &[u8], sig: &[u8]) -> bool {
@@ -83,6 +98,11 @@ pub unsafe fn verify_extmu_avx512(pk: &[u8], mu: &[u8], sig: &[u8]) -> bool {
     verify_poly_avx512(&s2, &h, &c)
 }
 
+///
+/// # Safety
+///
+/// The caller must ensure the CPU supports AVX-512F (and AVX-512BW where used) and that
+/// all slice/pointer arguments are valid for the lengths this function reads and writes.
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "avx512f,avx512bw")]
 pub unsafe fn verify_chunk8_avx512(items: &[VerifyItem<'_>], out: &mut [bool]) {
@@ -135,6 +155,11 @@ pub unsafe fn verify_chunk8_avx512(items: &[VerifyItem<'_>], out: &mut [bool]) {
     }
 }
 
+///
+/// # Safety
+///
+/// The caller must ensure the CPU supports AVX-512F (and AVX-512BW where used) and that
+/// all slice/pointer arguments are valid for the lengths this function reads and writes.
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "avx512f,avx512bw")]
 pub unsafe fn verify_prepared_chunk8_avx512(items: &[PreparedVerifyItem<'_>], out: &mut [bool]) {

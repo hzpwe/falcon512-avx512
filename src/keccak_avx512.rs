@@ -1,3 +1,4 @@
+#![allow(clippy::needless_range_loop)] // index loops kept deliberately in SIMD/NTT hot paths for codegen
 //! 8-way AVX-512 Keccak-f[1600], SHAKE128x8, and SHAKE256x8 using vpternlogq & vprolq.
 
 #[cfg(target_arch = "x86_64")]
@@ -19,6 +20,11 @@ unsafe fn chi(a: __m512i, b: __m512i, c: __m512i) -> __m512i {
 }
 
 /// 8-way parallel Keccak-f[1600] over 25 __m512i lanes (8 independent 1600-bit states).
+///
+/// # Safety
+///
+/// The caller must ensure the CPU supports AVX-512F (and AVX-512BW where used) and that
+/// all slice/pointer arguments are valid for the lengths this function reads and writes.
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "avx512f")]
 pub unsafe fn keccak_f1600_8x(st: &mut [__m512i; 25]) {
@@ -208,6 +214,11 @@ unsafe fn extract_64_lane(st: &[__m512i; 25], lane: usize, out: &mut [u8; 64]) {
 
 /// 8-way AVX-512 SHAKE256(pk) -> 64-byte hashed_pk for 8 public keys of length PK_BYTES (897).
 /// 897 = 6 * 136 + 81 (7 uniform blocks across all 8 lanes).
+///
+/// # Safety
+///
+/// The caller must ensure the CPU supports AVX-512F (and AVX-512BW where used) and that
+/// all slice/pointer arguments are valid for the lengths this function reads and writes.
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "avx512f")]
 pub unsafe fn shake256_8x_pk(
@@ -307,6 +318,11 @@ fn fill_mu_block(
 /// 8-way AVX-512 SHAKE256 for FN-DSA message representative mu:
 ///   mu = SHAKE256(hashed_pk || 0x00 || len(ctx) || ctx || msg) (64 bytes).
 /// Handles arbitrary per-lane message and context lengths without lane cross-talk.
+///
+/// # Safety
+///
+/// The caller must ensure the CPU supports AVX-512F (and AVX-512BW where used) and that
+/// all slice/pointer arguments are valid for the lengths this function reads and writes.
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "avx512f")]
 pub unsafe fn shake256_8x_mu(
@@ -367,6 +383,11 @@ pub unsafe fn shake256_8x_mu(
 ///
 /// Squeezing is 100% lockstep across all 8 lanes (while counts.iter().any(|&c| c < N)).
 /// Inactive lanes start with counts[lane] = N so they never trigger extra squeezes.
+///
+/// # Safety
+///
+/// The caller must ensure the CPU supports AVX-512F (and AVX-512BW where used) and that
+/// all slice/pointer arguments are valid for the lengths this function reads and writes.
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "avx512f")]
 pub unsafe fn hash_to_point_8x(

@@ -319,3 +319,9 @@ pub fn hash_to_point_scalar(nonce: &[u8; 40], mu: &[u8; 64], c: &mut [u16; crate
         }
     }
 }
+
+impl Default for Shake256 {
+    fn default() -> Self {
+        Self::new()
+    }
+}

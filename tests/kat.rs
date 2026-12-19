@@ -1,3 +1,4 @@
+#![allow(clippy::needless_range_loop)]
 //! Official FN-DSA-512 / Falcon-512 Known-Answer Tests (KAT) from Thomas Pornin's fn-dsa 0.4.0
 //! plus deterministic keygen/sign/verify KATs against fn-dsa.
 

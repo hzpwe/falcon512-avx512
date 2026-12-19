@@ -1,3 +1,4 @@
+#![allow(clippy::needless_range_loop)]
 //! 1,000,000-case differential fuzzing harness comparing falcon512-avx512
 //! (8-way AVX-512 batch + PreparedPublicKey batch + scalar) against fn-dsa 0.4.0.
 //!

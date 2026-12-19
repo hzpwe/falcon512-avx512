@@ -1,3 +1,4 @@
+#![allow(clippy::needless_range_loop)]
 //! Honest benchmarks comparing falcon512-avx512 against Thomas Pornin's fn-dsa 0.4.0
 //! (both raw wire bytes and pre-decoded public keys, 1-core and 8-core).
 //!
